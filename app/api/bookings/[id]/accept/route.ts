@@ -31,8 +31,7 @@ function renderHtmlPage(title: string, heading: string, message: string, isError
       <h1 style="margin:6px 0 0;font-size:20px;">${escapeHtml(heading)}</h1>
     </div>
     <div style="padding:24px;">
-      <p style="margin:0 0 20px;font-size:15px;line-height:1.6;">${escapeHtml(message)}</p>
-      <a href="/admin" style="display:inline-block;background:#2563EB;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;">Go to Admin Dashboard</a>
+      <p style="margin:0;font-size:15px;line-height:1.6;">${escapeHtml(message)}</p>
     </div>
   </div>
 </body>
