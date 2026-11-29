@@ -40,7 +40,10 @@ export async function generateMetadata({
   if (!v) return {};
   return {
     title: `${vehicleName(v)} ${v.year} Rental`,
-    description: `Rent a ${v.year} ${vehicleName(v)} (${v.category}, ${v.passengers} seats, ${v.transmission}). ${v.arrangements.join(" or ")}.`,
+    description: `Rent a ${v.year} ${vehicleName(v)} with CarTaxiPH (${v.category}, ${v.passengers} seats, ${v.transmission}). ${v.arrangements.join(" or ")}.`,
+    alternates: {
+      canonical: `/fleet/${v.slug}`,
+    },
     openGraph: { images: [v.images[0].src] },
   };
 }

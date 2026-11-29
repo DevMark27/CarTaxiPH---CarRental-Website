@@ -65,7 +65,7 @@ export function WhyChooseSection() {
         >
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
             <span className="inline-block h-0.5 w-6 bg-brand" />
-            Why Choose CarTaxi PH?
+            Why Choose CarTaxiPH?
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
             Travel With Comfort. Arrive With Confidence.

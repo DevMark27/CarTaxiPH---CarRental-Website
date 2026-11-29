@@ -49,7 +49,7 @@ export function FinalCtaSection() {
           />
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
             <span className="inline-block h-0.5 w-6 bg-brand" />
-            CarTaxi PH
+            CarTaxiPH
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Your Next Journey Starts Here.

@@ -4,7 +4,10 @@ import { SearchResultsClient } from "@/components/SearchResultsClient";
 
 export const metadata: Metadata = {
   title: "Available Vehicles",
-  description: "Browse and filter available rental cars for your Philippine route and travel dates.",
+  description: "Browse and filter available CarTaxiPH rental cars for your Philippine route and travel dates.",
+  alternates: {
+    canonical: "/search",
+  },
 };
 
 export default function SearchPage() {

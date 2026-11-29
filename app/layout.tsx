@@ -28,8 +28,9 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: DEFAULT_DESCRIPTION,
-  alternates: {
-    canonical: "/",
+  robots: {
+    index: true,
+    follow: true,
   },
   openGraph: {
     type: "website",
@@ -55,6 +56,45 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "CarTaxiPH",
+      alternateName: ["CarTaxi PH", "CartaxiPH"],
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: "en-PH",
+    },
+    {
+      "@type": ["AutoRental", "Organization"],
+      "@id": `${SITE_URL}/#organization`,
+      name: "CarTaxiPH",
+      alternateName: "CarTaxi PH",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/vehicles/badgeLogo.png`,
+      },
+      image: `${SITE_URL}/images/scenes/Background.jpg`,
+      description: site.description,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Pasay City",
+        addressRegion: "Metro Manila",
+        addressCountry: "PH",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Philippines",
+      },
+      openingHours: "Mo-Su 06:00-22:00",
+    },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -63,6 +103,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-ink">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

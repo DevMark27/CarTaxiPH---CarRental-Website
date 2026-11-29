@@ -5,7 +5,10 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Reserve Your Vehicle",
-  description: "Complete your car rental reservation with CarTaxi PH — with professional driver included.",
+  description: "Complete your car rental reservation with CarTaxiPH — with professional driver included.",
+  alternates: {
+    canonical: "/book",
+  },
 };
 
 export default function BookPage() {

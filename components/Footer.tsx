@@ -7,7 +7,7 @@ import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from "./Icons";
 const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/#fleet", label: "Vehicles & Pricing" },
-  { href: "/#about", label: "Why CarTaxi PH" },
+  { href: "/#about", label: "Why CarTaxiPH" },
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/book", label: "Book a Ride" },
 ];

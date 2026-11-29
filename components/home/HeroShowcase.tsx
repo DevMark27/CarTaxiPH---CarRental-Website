@@ -114,7 +114,7 @@ export function HeroShowcase({ vehicles }: { vehicles: Vehicle[] }) {
               transition={{ duration: 0.45, ease }}
               className="text-xs font-bold uppercase tracking-[0.22em] text-charcoal/80"
             >
-              24/7 Anytime. Anywhere. Ready to go
+              CarTaxiPH · 24/7 Anytime. Anywhere. Ready to go
             </motion.p>
 
             <h1 className="mt-4 text-4xl font-bold leading-[1.06] tracking-tight text-ink sm:text-5xl xl:text-[3.4rem]">
@@ -142,8 +142,8 @@ export function HeroShowcase({ vehicles }: { vehicles: Vehicle[] }) {
               transition={{ duration: 0.5, delay: 0.22, ease }}
               className="mt-5 max-w-md text-base font-medium leading-7 text-ink/85 sm:text-[17px]"
             >
-              From family vacations and weekend getaways to group adventures and business trips, enjoy comfortable rides
-              and a booking experience made simple.
+              From family vacations and weekend getaways to group adventures and business trips, CarTaxiPH delivers
+              comfortable rides and a booking experience made simple.
             </motion.p>
 
             <motion.div

@@ -4,6 +4,10 @@ import { AdminDashboardClient } from "@/components/AdminDashboardClient";
 export const metadata: Metadata = {
   title: "Admin Reservations",
   description: "Review reservations, verify identification documents, and assign drivers.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function AdminPage() {

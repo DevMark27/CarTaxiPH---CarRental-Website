@@ -2,7 +2,7 @@
  * Business-wide settings. Edit these values to match your company details.
  */
 export const site = {
-  name: "CartaxiPH",
+  name: "CarTaxiPH",
   tagline: "Premium car rental across the Philippines",
   description:
     "Reliable Toyota and Mitsubishi rentals for airport transfers, family vacations, out-of-town trips, business travel, group tours and special occasions. Available for one-way or round trip.",
