@@ -7,7 +7,9 @@ import {
   buildClientBookingApprovedEmail,
   buildClientBookingReceivedEmail,
   buildClientBookingRejectedEmail,
+  buildOwnerBookingAcceptedEmail,
   buildOwnerBookingRequestEmail,
+  type OwnerBookingAcceptedEmailParams,
 } from "@/lib/email-templates";
 
 export const OWNER_EMAIL = process.env.OWNER_EMAIL || "sanjorjomarkangelo020727@gmail.com";
@@ -144,5 +146,17 @@ export async function sendClientBookingRejectedEmail(params: {
     subject,
     html,
     replyTo: OWNER_EMAIL,
+  });
+}
+
+export async function sendOwnerBookingAcceptedEmail(
+  params: OwnerBookingAcceptedEmailParams,
+): Promise<{ ok: boolean; error?: string }> {
+  const { subject, html } = buildOwnerBookingAcceptedEmail(params);
+  return sendResendEmail({
+    to: OWNER_EMAIL,
+    subject,
+    html,
+    replyTo: params.customerEmail,
   });
 }

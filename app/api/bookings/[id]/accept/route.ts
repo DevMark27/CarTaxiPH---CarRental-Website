@@ -1,5 +1,9 @@
 import { readBookings, writeBookings } from "@/lib/bookings";
-import { sendClientBookingApprovedEmail, verifyBookingAcceptToken } from "@/lib/email";
+import {
+  sendClientBookingApprovedEmail,
+  sendOwnerBookingAcceptedEmail,
+  verifyBookingAcceptToken,
+} from "@/lib/email";
 
 function escapeHtml(value: string): string {
   return value
@@ -176,15 +180,20 @@ export async function POST(
 
   let referenceNumber = verified.ref;
   let vehicleName = verified.vehicle;
+  let vehicleCategory: string | undefined;
+  let arrangement: string | undefined;
   let pickupLocation = verified.pickupLoc;
+  let pickupAddress: string | undefined;
   let dropoffLocation = verified.dropoffLoc;
   let pickupDate = verified.pickupDate;
   let pickupTime = verified.pickupTime;
   let returnDate = verified.returnDate;
   let returnTime = verified.returnTime;
   let durationDays = verified.days;
+  let estimatedTotal: number | undefined;
   let customerName = verified.name;
   let customerEmail = verified.email;
+  let customerMobile: string | undefined;
 
   const bookings = readBookings();
   const idx = bookings.findIndex((b) => b.id === id);
@@ -216,15 +225,20 @@ export async function POST(
 
     referenceNumber = current.referenceNumber;
     vehicleName = current.vehicleName;
+    vehicleCategory = current.vehicleCategory;
+    arrangement = current.arrangement;
     pickupLocation = current.pickupLocation;
+    pickupAddress = current.pickupAddress;
     dropoffLocation = current.dropoffLocation;
     pickupDate = current.pickupDate;
     pickupTime = current.pickupTime;
     returnDate = current.returnDate;
     returnTime = current.returnTime;
     durationDays = current.durationDays;
+    estimatedTotal = current.estimatedTotal;
     customerName = current.customer.fullName;
     customerEmail = current.customer.email;
+    customerMobile = current.customer.mobile;
   }
 
   const emailResult = await sendClientBookingApprovedEmail({
@@ -239,6 +253,24 @@ export async function POST(
     durationDays,
     customerName,
     customerEmail,
+  });
+
+  await sendOwnerBookingAcceptedEmail({
+    referenceNumber,
+    customerName,
+    customerEmail,
+    customerMobile,
+    vehicleName,
+    vehicleCategory,
+    arrangement,
+    pickupLocation,
+    pickupAddress,
+    dropoffLocation,
+    pickupDate,
+    pickupTime,
+    returnDate,
+    returnTime,
+    estimatedTotal,
   });
 
   if (!emailResult.ok) {

@@ -240,3 +240,174 @@ export function buildClientBookingRejectedEmail(params: {
     }),
   };
 }
+
+export type OwnerBookingAcceptedEmailParams = {
+  referenceNumber: string;
+  customerName: string;
+  customerEmail?: string;
+  customerMobile?: string;
+  vehicleName: string;
+  vehicleCategory?: string;
+  arrangement?: string;
+  pickupLocation: string;
+  pickupAddress?: string;
+  dropoffLocation: string;
+  pickupDate: string;
+  pickupTime: string;
+  returnDate?: string;
+  returnTime?: string;
+  estimatedTotal?: number;
+  paymentMethod?: string;
+};
+
+function renderSummaryRow(label: string, value: string, isFirst = false): string {
+  const borderStyle = isFirst ? "" : "border-top:1px solid #e4e4e7;";
+  return `
+    <tr>
+      <td style="padding:10px 16px;${borderStyle}color:#52525b;font-size:13px;width:165px;vertical-align:top;">${escapeHtml(label)}</td>
+      <td style="padding:10px 16px;${borderStyle}color:#18181b;font-size:14px;font-weight:600;vertical-align:top;">${escapeHtml(value)}</td>
+    </tr>`;
+}
+
+export function buildOwnerBookingAcceptedEmail(
+  params: OwnerBookingAcceptedEmailParams,
+): { subject: string; html: string } {
+  const bookingRows: Array<[string, string]> = [
+    ["Booking Reference", params.referenceNumber],
+    [
+      "Selected Vehicle",
+      params.vehicleCategory
+        ? `${params.vehicleName} (${params.vehicleCategory})`
+        : params.vehicleName,
+    ],
+  ];
+
+  if (params.arrangement) {
+    bookingRows.push(["Rental Arrangement", params.arrangement]);
+  }
+
+  bookingRows.push([
+    "Pickup Location",
+    params.pickupAddress
+      ? `${params.pickupLocation} (${params.pickupAddress})`
+      : params.pickupLocation,
+  ]);
+  bookingRows.push(["Drop-off Location", params.dropoffLocation]);
+  bookingRows.push([
+    "Pickup Date & Time",
+    params.pickupTime ? `${params.pickupDate} at ${params.pickupTime}` : params.pickupDate,
+  ]);
+
+  if (params.returnDate) {
+    bookingRows.push([
+      "Return Date & Time",
+      params.returnTime ? `${params.returnDate} at ${params.returnTime}` : params.returnDate,
+    ]);
+  }
+
+  if (typeof params.estimatedTotal === "number" && params.estimatedTotal > 0) {
+    bookingRows.push([
+      "Estimated Fare",
+      `PHP ${params.estimatedTotal.toLocaleString("en-PH")}`,
+    ]);
+  }
+
+  if (params.paymentMethod) {
+    bookingRows.push(["Payment Method", params.paymentMethod]);
+  }
+
+  const customerRows: Array<[string, string]> = [["Customer Name", params.customerName]];
+  if (params.customerMobile) {
+    customerRows.push(["Mobile Number", params.customerMobile]);
+  }
+  if (params.customerEmail) {
+    customerRows.push(["Email Address", params.customerEmail]);
+  }
+
+  const bookingTableHtml = bookingRows
+    .map(([label, value], idx) => renderSummaryRow(label, value, idx === 0))
+    .join("");
+
+  const customerTableHtml = customerRows
+    .map(([label, value], idx) => renderSummaryRow(label, value, idx === 0))
+    .join("");
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Booking Accepted Successfully – ${escapeHtml(params.referenceNumber)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f4f4f5;padding:28px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;background-color:#ffffff;border:1px solid #e4e4e7;border-radius:12px;overflow:hidden;">
+          <tr>
+            <td style="background-color:#111111;padding:24px 28px;border-bottom:3px solid #DC2626;">
+              <p style="margin:0;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#a1a1aa;font-weight:700;">
+                ${escapeHtml(site.name)} · Owner Confirmation
+              </p>
+              <h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;color:#ffffff;font-weight:700;">
+                Booking Request Accepted
+              </h1>
+              <p style="margin:6px 0 0;font-size:13px;color:#d4d4d8;">
+                Reference: <strong style="color:#ffffff;">${escapeHtml(params.referenceNumber)}</strong>
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:26px 28px;">
+              <div style="margin:0 0 18px;">
+                <span style="display:inline-block;background-color:#DCFCE7;color:#15803D;border:1px solid #BBF7D0;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;letter-spacing:0.06em;text-transform:uppercase;">
+                  Status: Accepted
+                </span>
+              </div>
+
+              <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#18181b;">
+                You have successfully accepted the booking request. The booking status has been updated to <strong>Accepted</strong>, and the customer can now be informed that their rental request has been approved.
+              </p>
+              <p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#52525b;">
+                Below is a summary of the booking for your reference.
+              </p>
+
+              <p style="margin:0 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#52525b;">
+                Booking Information
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;background-color:#fafafa;border:1px solid #e4e4e7;border-radius:8px;margin-bottom:22px;">
+                ${bookingTableHtml}
+              </table>
+
+              <p style="margin:0 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#52525b;">
+                Customer Details
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;background-color:#fafafa;border:1px solid #e4e4e7;border-radius:8px;margin-bottom:22px;">
+                ${customerTableHtml}
+              </table>
+
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#3f3f46;border-top:1px solid #e4e4e7;padding-top:16px;">
+                Thank you for managing your bookings with ${escapeHtml(site.name)}. This email serves as confirmation of your booking acceptance.
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:16px 28px;background-color:#fafafa;border-top:1px solid #e4e4e7;font-size:12px;color:#71717a;line-height:1.5;">
+              <strong style="color:#18181b;">${escapeHtml(site.name)}</strong> · ${escapeHtml(site.address)}<br/>
+              ${escapeHtml(site.hours)}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return {
+    subject: `Booking Accepted Successfully – ${params.referenceNumber}`,
+    html,
+  };
+}
