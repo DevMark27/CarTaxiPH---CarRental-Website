@@ -113,9 +113,9 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
 
   // Step 1: Trip Details
   const [arrangement, setArrangement] = useState<RentalArrangement>(initialArrangement);
-  const [pickup, setPickup] = useState(params.get("pickup") ?? site.pickupLocations[0]);
+  const [pickup, setPickup] = useState(params.get("pickup") ?? "");
   const [pickupAddress, setPickupAddress] = useState("");
-  const [dropoff, setDropoff] = useState(params.get("dropoff") ?? params.get("pickup") ?? site.pickupLocations[0]);
+  const [dropoff, setDropoff] = useState(params.get("dropoff") ?? "");
   const [start, setStart] = useState(params.get("start") ?? "");
   const [startTime, setStartTime] = useState(params.get("startTime") ?? "09:00");
   const durationDays = 1;
