@@ -9,7 +9,7 @@ export const site = {
   phone: "+63 914827291",
   phoneHref: "tel:+639850547746",
   whatsappHref: "https://wa.me/639614827291",
-  email: "Lestermendones021@gmail.com",
+  email: "Cartaxiph@gmail.com",
   address: "Pasay City, Metro Manila, Philippines",
   hours: "Open daily, 6:00 AM – 10:00 PM",
   copyrightYear: 2026,
