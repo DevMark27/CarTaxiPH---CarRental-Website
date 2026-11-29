@@ -23,7 +23,7 @@ const heroVehicles = heroSlugs
   .map((s) => vehicles.find((v) => v.slug === s))
   .filter((v): v is NonNullable<typeof v> => Boolean(v));
 
-const HOMEPAGE_TITLE = "CarTaxiPH | Car Rental with Driver for Trips & Travel";
+const HOMEPAGE_TITLE = "CartaxiPH | Car Rental in the Philippines";
 const HOMEPAGE_DESCRIPTION =
   "Book reliable car rental services with CarTaxiPH for family trips, airport transfers, out-of-town travel, and more. Explore vehicles and request your booking today.";
 

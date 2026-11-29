@@ -124,7 +124,7 @@ export function HeroShowcase({ vehicles }: { vehicles: Vehicle[] }) {
                 transition={{ duration: 0.5, delay: 0.06, ease }}
                 className="block"
               >
-                Wherever Life Takes You,
+                Car Rental in the Philippines
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 18 }}
@@ -132,7 +132,7 @@ export function HeroShowcase({ vehicles }: { vehicles: Vehicle[] }) {
                 transition={{ duration: 0.5, delay: 0.14, ease }}
                 className="block text-brand"
               >
-                We&apos;re Ready to Go.
+                for Every Journey
               </motion.span>
             </h1>
 
@@ -142,8 +142,9 @@ export function HeroShowcase({ vehicles }: { vehicles: Vehicle[] }) {
               transition={{ duration: 0.5, delay: 0.22, ease }}
               className="mt-5 max-w-md text-base font-medium leading-7 text-ink/85 sm:text-[17px]"
             >
-              From family vacations and weekend getaways to group adventures and business trips, CarTaxiPH delivers
-              comfortable rides and a booking experience made simple.
+              Explore comfortable Toyota and Mitsubishi rentals with a professional driver for family vacations,
+              airport transfers, business trips, group travel, and out-of-town adventures. Choose your vehicle and send
+              your reservation request with ease.
             </motion.p>
 
             <motion.div
