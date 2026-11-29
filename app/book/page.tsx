@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingForm } from "@/components/BookingForm";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Reserve Your Vehicle",
@@ -25,12 +24,6 @@ export default function BookPage() {
               Complete your trip details below—our team confirms availability and assigns your professional driver.
             </p>
           </div>
-          <p className="text-xs text-white/60">
-            Need help?{" "}
-            <a href={site.phoneHref} className="font-semibold text-white underline-offset-4 hover:underline">
-              {site.phone}
-            </a>
-          </p>
         </div>
       </section>
 

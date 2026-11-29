@@ -9,7 +9,6 @@ import { HeroShowcase } from "@/components/home/HeroShowcase";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import { MadeForEveryJourneySection } from "@/components/home/MadeForEveryJourneySection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { site } from "@/lib/site";
 import { vehicles } from "@/lib/vehicles";
 
 const heroSlugs = [
@@ -91,12 +90,6 @@ export default function Home() {
                 Complete your trip details below—our team confirms availability and assigns your professional driver.
               </p>
             </div>
-            <p className="text-xs text-white/60">
-              Need help?{" "}
-              <a href={site.phoneHref} className="font-semibold text-white underline-offset-4 hover:underline">
-                {site.phone}
-              </a>
-            </p>
           </div>
         </div>
 
