@@ -810,68 +810,70 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
                 <p className="mt-1 text-sm text-muted">Where and when would you like to travel?</p>
 
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  <label className={labelCls}>
-                    <span className="flex items-center justify-between">
-                      <span>Pick-up location *</span>
-                      {pickup.trim() && !errors.pickup && (
-                        <CheckIcon width={14} height={14} className="text-emerald-600" />
-                      )}
-                    </span>
-                    <input
-                      required
-                      name="pickup"
-                      list="book-locations"
-                      value={pickup}
-                      onChange={(e) => {
-                        setPickup(e.target.value);
-                        clearError("pickup");
-                        clearError("availability");
-                      }}
-                      placeholder="e.g. NAIA Terminal 3"
-                      className={`${inputCls} ${errors.pickup ? "border-error" : ""}`}
-                    />
-                    {errors.pickup && <span className="mt-1 block text-xs text-error">{errors.pickup}</span>}
-                  </label>
+                  <div className="grid gap-5 sm:col-span-2 sm:grid-cols-2">
+                    <label className={`${labelCls} order-1 sm:order-1`}>
+                      <span className="flex items-center justify-between">
+                        <span>Pick-up location *</span>
+                        {pickup.trim() && !errors.pickup && (
+                          <CheckIcon width={14} height={14} className="text-emerald-600" />
+                        )}
+                      </span>
+                      <input
+                        required
+                        name="pickup"
+                        list="book-locations"
+                        value={pickup}
+                        onChange={(e) => {
+                          setPickup(e.target.value);
+                          clearError("pickup");
+                          clearError("availability");
+                        }}
+                        placeholder="e.g. NAIA Terminal 3"
+                        className={`${inputCls} ${errors.pickup ? "border-error" : ""}`}
+                      />
+                      {errors.pickup && <span className="mt-1 block text-xs text-error">{errors.pickup}</span>}
+                    </label>
 
-                  <label className={labelCls}>
-                    <span className="flex items-center justify-between gap-2">
-                      <span>Drop-off location *</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setDropoff(pickup);
+                    <label className={`${labelCls} order-2 sm:order-3 sm:col-span-2`}>
+                      <span>Landmark (Optional)</span>
+                      <input
+                        name="pickupAddress"
+                        value={pickupAddress}
+                        onChange={(e) => setPickupAddress(e.target.value)}
+                        placeholder="Landmark"
+                        className={inputCls}
+                      />
+                    </label>
+
+                    <label className={`${labelCls} order-3 sm:order-2`}>
+                      <span className="flex items-center justify-between gap-2">
+                        <span>Drop-off location *</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDropoff(pickup);
+                            clearError("dropoff");
+                          }}
+                          className="text-xs font-medium text-charcoal underline-offset-4 hover:text-ink hover:underline"
+                        >
+                          Same as pick-up
+                        </button>
+                      </span>
+                      <input
+                        required
+                        name="dropoff"
+                        list="book-locations"
+                        value={dropoff}
+                        onChange={(e) => {
+                          setDropoff(e.target.value);
                           clearError("dropoff");
                         }}
-                        className="text-xs font-medium text-charcoal underline-offset-4 hover:text-ink hover:underline"
-                      >
-                        Same as pick-up
-                      </button>
-                    </span>
-                    <input
-                      required
-                      name="dropoff"
-                      list="book-locations"
-                      value={dropoff}
-                      onChange={(e) => {
-                        setDropoff(e.target.value);
-                        clearError("dropoff");
-                      }}
-                      placeholder="e.g. Tagaytay City"
-                      className={`${inputCls} ${errors.dropoff ? "border-error" : ""}`}
-                    />
-                    {errors.dropoff && <span className="mt-1 block text-xs text-error">{errors.dropoff}</span>}
-                  </label>
-
-                  <label className={`${labelCls} sm:col-span-2`}>
-                    <span>Exact pick-up address / landmark (optional)</span>
-                    <input
-                      name="pickupAddress"
-                      value={pickupAddress}
-                      onChange={(e) => setPickupAddress(e.target.value)}
-                      placeholder="e.g. Gate 3 Arrival Bay, Hotel Lobby, or exact street address"
-                      className={inputCls}
-                    />
-                  </label>
+                        placeholder="e.g. Tagaytay City"
+                        className={`${inputCls} ${errors.dropoff ? "border-error" : ""}`}
+                      />
+                      {errors.dropoff && <span className="mt-1 block text-xs text-error">{errors.dropoff}</span>}
+                    </label>
+                  </div>
 
                   <div className="sm:col-span-2 flex flex-wrap items-center gap-1.5 -mt-2">
                     <span className="mr-1 text-[11px] font-medium text-muted">Popular:</span>

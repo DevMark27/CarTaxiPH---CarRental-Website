@@ -2,17 +2,29 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-export function Logo({ inverted = false }: { inverted?: boolean }) {
+export function Logo({
+  inverted = false,
+  variant = "wordmark",
+}: {
+  inverted?: boolean;
+  variant?: "wordmark" | "badge";
+}) {
   void inverted;
+  const isBadge = variant === "badge";
+
   return (
-    <Link href="/" className="group flex items-center" aria-label={`${site.name} home`}>
+    <Link href="/" className="group inline-flex items-center" aria-label={`${site.name} home`}>
       <Image
-        src="/images/cartaxiph-logo.png"
-        alt={`${site.name} logo`}
-        width={180}
-        height={112}
-        priority
-        className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12"
+        src={isBadge ? "/images/cartaxiph-logo.png" : "/images/cartaxiph-wordmark.png"}
+        alt={isBadge ? `${site.name} emblem` : `${site.name} — 24/7 Reliable Safety`}
+        width={isBadge ? 220 : 260}
+        height={isBadge ? 136 : 64}
+        priority={!isBadge}
+        className={
+          isBadge
+            ? "h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            : "h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-10"
+        }
       />
     </Link>
   );

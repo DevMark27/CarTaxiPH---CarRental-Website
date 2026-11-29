@@ -17,7 +17,7 @@ export function Footer() {
     <footer id="contact" className="scroll-mt-16 border-t border-white/10 bg-ink text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
-          <Logo inverted />
+          <Logo inverted variant="badge" />
           <p className="max-w-xs text-sm leading-6 text-white/65">{site.description}</p>
           <div className="h-0.5 w-12 bg-brand" aria-hidden="true" />
         </div>

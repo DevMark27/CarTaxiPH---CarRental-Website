@@ -87,9 +87,19 @@ export function AdminDashboardClient() {
 
   async function handleSave(nextStatus?: BookingStatus) {
     if (!selected) return;
+    const targetStatus = nextStatus ?? status;
+    if (
+      (targetStatus === "CONFIRMED" || targetStatus === "REJECTED") &&
+      selected.status !== targetStatus
+    ) {
+      const actionLabel = targetStatus === "CONFIRMED" ? "accept and confirm" : "reject";
+      const ok = window.confirm(
+        `Are you sure you want to ${actionLabel} reservation ${selected.referenceNumber} for ${selected.customer.fullName}?`,
+      );
+      if (!ok) return;
+    }
     setSaving(true);
     setSaveMessage("");
-    const targetStatus = nextStatus ?? status;
     try {
       const res = await fetch(`/api/bookings/${selected.id}`, {
         method: "PATCH",

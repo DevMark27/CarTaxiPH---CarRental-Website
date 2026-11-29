@@ -40,7 +40,14 @@ export function FinalCtaSection() {
         className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-center"
       >
         <div className="max-w-2xl">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+          <Image
+            src="/images/cartaxiph-logo.png"
+            alt="CartaxiPH emblem"
+            width={160}
+            height={99}
+            className="mb-4 h-16 w-auto object-contain"
+          />
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
             <span className="inline-block h-0.5 w-6 bg-brand" />
             CarTaxi PH
           </p>
