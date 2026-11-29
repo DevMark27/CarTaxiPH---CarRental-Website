@@ -98,7 +98,7 @@ const organizationJsonLd = {
         { "@type": "City", name: "Tagaytay" },
         { "@type": "Country", name: "Philippines" },
       ],
-      openingHours: "Mo-Su 06:00-22:00",
+      openingHours: "Mo-Su 00:00-23:59",
     },
   ],
 };

@@ -23,7 +23,7 @@ export type BookingEmailSummary = {
     fullName: string;
     email: string;
     mobile: string;
-    address: string;
+    address?: string;
     emergencyContactName?: string;
     emergencyContactNumber?: string;
   };

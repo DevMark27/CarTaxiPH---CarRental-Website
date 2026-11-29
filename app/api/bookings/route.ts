@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     const fullName = String(customer.fullName || "").trim().slice(0, 120);
     const email = String(customer.email || "").trim().slice(0, 160);
     const mobile = String(customer.mobile || "").replace(/\D/g, "").slice(0, 11);
-    const address = String(customer.address || "").trim().slice(0, 300);
+    const address = String(customer.address || "").trim().slice(0, 300) || undefined;
 
     const identification = body.identification ?? {};
     const idType = String(identification.idType || "").trim().slice(0, 80);
@@ -91,7 +91,7 @@ export async function POST(request: Request) {
     if (!pickupLocation || !dropoffLocation || !pickupDate || !pickupTime) {
       return NextResponse.json({ error: "All trip schedule fields are required." }, { status: 400 });
     }
-    if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || mobile.length !== 11 || !address) {
+    if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || mobile.length !== 11) {
       return NextResponse.json({ error: "Valid personal information fields (including an 11-digit mobile number) are required." }, { status: 400 });
     }
     if (!idType || !frontDoc?.storedName || !SAFE_STORED_NAME.test(String(frontDoc.storedName))) {

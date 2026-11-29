@@ -10,8 +10,8 @@ export const site = {
   phoneHref: "tel:+639614827291",
   whatsappHref: "https://wa.me/639614827291",
   email: "Cartaxiph@gmail.com",
-  address: "Pasay City, Metro Manila, Philippines",
-  hours: "Open daily, 6:00 AM – 10:00 PM",
+  address: "Pasay & Pampanga, Philippines",
+  hours: "Open 24/7",
   copyrightYear: 2026,
   /** Pick-up points offered in the booking form. */
   pickupLocations: [

@@ -128,7 +128,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
-  const [address, setAddress] = useState("");
   const [showEmergency, setShowEmergency] = useState(false);
   const [emergencyContactName, setEmergencyContactName] = useState("");
   const [emergencyContactNumber, setEmergencyContactNumber] = useState("");
@@ -243,7 +242,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
       if (mobile.replace(/\D/g, "").length !== 11) {
         nextErrors.mobile = "Please enter a valid 11-digit mobile number (e.g. 09171234567).";
       }
-      if (!address.trim()) nextErrors.address = "Please enter your residential address.";
     }
 
     if (step === 2) {
@@ -440,7 +438,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
             fullName: fullName.trim(),
             email: email.trim(),
             mobile: mobile.trim(),
-            address: address.trim(),
             emergencyContactName: emergencyContactName.trim() || undefined,
             emergencyContactNumber: emergencyContactNumber.trim() || undefined,
           },
@@ -1116,23 +1113,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
                     {errors.mobile && <span className="mt-1 block text-xs text-error">{errors.mobile}</span>}
                   </label>
 
-                  <label className={`${labelCls} sm:col-span-2`}>
-                    Residential address *
-                    <input
-                      required
-                      name="address"
-                      autoComplete="street-address"
-                      placeholder="e.g. 123 Ayala Ave, Makati City"
-                      value={address}
-                      onChange={(e) => {
-                        setAddress(e.target.value);
-                        clearError("address");
-                      }}
-                      className={`${inputCls} ${errors.address ? "border-error" : ""}`}
-                    />
-                    {errors.address && <span className="mt-1 block text-xs text-error">{errors.address}</span>}
-                  </label>
-
                   {/* Progressive Disclosure for Emergency Contact */}
                   <div className="sm:col-span-2">
                     {!showEmergency ? (
@@ -1403,7 +1383,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
                       <div><dt className="text-xs text-muted">Full Name</dt><dd className="font-medium text-ink">{fullName}</dd></div>
                       <div><dt className="text-xs text-muted">Email</dt><dd className="font-medium text-ink">{email}</dd></div>
                       <div><dt className="text-xs text-muted">Mobile</dt><dd className="font-medium text-ink">{mobile}</dd></div>
-                      <div><dt className="text-xs text-muted">Address</dt><dd className="font-medium text-ink">{address}</dd></div>
                     </dl>
                   </div>
 

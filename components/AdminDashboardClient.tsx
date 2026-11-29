@@ -247,7 +247,9 @@ export function AdminDashboardClient() {
               <div className="flex justify-between gap-3"><dt className="text-muted">Customer</dt><dd className="font-medium text-ink">{selected.customer.fullName}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted">Email</dt><dd className="text-ink">{selected.customer.email}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted">Mobile</dt><dd className="text-ink">{selected.customer.mobile}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-muted">Address</dt><dd className="text-right text-ink">{selected.customer.address}</dd></div>
+              {selected.customer.address && (
+                <div className="flex justify-between gap-3"><dt className="text-muted">Address</dt><dd className="text-right text-ink">{selected.customer.address}</dd></div>
+              )}
               <div className="flex justify-between gap-3 border-t border-line pt-2"><dt className="text-muted">Pick-up</dt><dd className="text-right text-ink">{selected.pickupLocation} · {selected.pickupDate} {selected.pickupTime}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted">Drop-off & Duration</dt><dd className="text-right text-ink">{selected.dropoffLocation} · {selected.durationDays} {selected.durationDays === 1 ? "day" : "days"}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted">Pricing</dt><dd className="font-semibold text-emerald-700">Distance-based (quote via WhatsApp)</dd></div>

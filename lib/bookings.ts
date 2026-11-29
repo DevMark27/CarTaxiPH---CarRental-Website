@@ -46,7 +46,7 @@ export type BookingRecord = {
     fullName: string;
     email: string;
     mobile: string;
-    address: string;
+    address?: string;
     emergencyContactName?: string;
     emergencyContactNumber?: string;
   };

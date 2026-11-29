@@ -84,7 +84,7 @@ export function buildOwnerBookingRequestEmail(params: {
       <tr><td style="padding:6px 0;color:#71717a;width:155px;">Full Name</td><td style="padding:6px 0;font-weight:600;color:#18181b;">${escapeHtml(booking.customer.fullName)}</td></tr>
       <tr><td style="padding:6px 0;color:#71717a;">Email</td><td style="padding:6px 0;"><a href="mailto:${escapeHtml(booking.customer.email)}" style="color:#2563EB;text-decoration:underline;">${escapeHtml(booking.customer.email)}</a></td></tr>
       <tr><td style="padding:6px 0;color:#71717a;">Mobile</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.customer.mobile)}</td></tr>
-      <tr><td style="padding:6px 0;color:#71717a;">Address</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.customer.address)}</td></tr>
+      ${booking.customer.address ? `<tr><td style="padding:6px 0;color:#71717a;">Address</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.customer.address)}</td></tr>` : ""}
       ${booking.customer.emergencyContactName ? `<tr><td style="padding:6px 0;color:#71717a;">Emergency Contact</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.customer.emergencyContactName)} (${escapeHtml(booking.customer.emergencyContactNumber)})</td></tr>` : ""}
       <tr><td style="padding:6px 0;color:#71717a;">ID Provided</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.identification.idType)}${booking.identification.idNumber ? ` (${escapeHtml(booking.identification.idNumber)})` : ""}</td></tr>
     </table>

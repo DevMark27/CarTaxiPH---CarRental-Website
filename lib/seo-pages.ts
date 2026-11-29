@@ -45,7 +45,7 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
       { label: "Service Areas", value: "Pasay, Makati, BGC, QC, Ortigas & Manila" },
       { label: "Service Type", value: "Private car service with driver" },
       { label: "Trip Options", value: "One-way transfers or round-trip hire" },
-      { label: "Booking Hours", value: "Open daily, 6:00 AM – 10:00 PM" },
+      { label: "Booking Hours", value: "Open 24/7" },
     ],
     sections: [
       {
@@ -96,7 +96,7 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
     highlights: [
       { label: "Key Coverage", value: "Clark, Angeles City, San Fernando & Mabalacat" },
       { label: "Airport Access", value: "Clark International Airport (CRK) pickups" },
-      { label: "Fleet Range", value: "5-seat sedans to 15-seat HiAce vans" },
+      { label: "Fleet Range", value: "4-seat sedans to 15-seat HiAce vans" },
       { label: "Availability", value: "Advance & scheduled 24/7 trip requests" },
     ],
     sections: [
@@ -365,7 +365,7 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
         bullets: [
           "Fast access via SLEX and CALAX from Makati, BGC, Pasay, or NAIA",
           "Ideal for family celebrations, weddings, coffee runs, and staycations",
-          "Comfortable 5-seater and 7-seater options for couples or extended families",
+          "Comfortable 4-seater and 7-seater options for couples or extended families",
         ],
       },
       {
