@@ -212,7 +212,7 @@ export async function POST(
     customerEmail = current.customer.email;
   }
 
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || url.origin;
+  const origin = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || url.origin;
   const emailResult = await sendClientBookingRejectedEmail({
     referenceNumber,
     vehicleName,

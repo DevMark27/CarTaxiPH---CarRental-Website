@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingForm } from "@/components/BookingForm";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -21,6 +22,42 @@ const heroSlugs = [
 const heroVehicles = heroSlugs
   .map((s) => vehicles.find((v) => v.slug === s))
   .filter((v): v is NonNullable<typeof v> => Boolean(v));
+
+const HOMEPAGE_TITLE = "CarTaxiPH | Car Rental with Driver for Trips & Travel";
+const HOMEPAGE_DESCRIPTION =
+  "Book reliable car rental services with CarTaxiPH for family trips, airport transfers, out-of-town travel, and more. Explore vehicles and request your booking today.";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: HOMEPAGE_TITLE,
+  },
+  description: HOMEPAGE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_PH",
+    url: "https://www.cartaxiph.com",
+    siteName: "CarTaxiPH",
+    title: HOMEPAGE_TITLE,
+    description: HOMEPAGE_DESCRIPTION,
+    images: [
+      {
+        url: "/images/scenes/Background.jpg",
+        width: 1200,
+        height: 630,
+        alt: HOMEPAGE_TITLE,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOMEPAGE_TITLE,
+    description: HOMEPAGE_DESCRIPTION,
+    images: ["/images/scenes/Background.jpg"],
+  },
+};
 
 export default function Home() {
   return (

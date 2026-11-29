@@ -73,7 +73,7 @@ export async function PATCH(
       customerEmail: updated.customer.email,
     });
   } else if (current.status !== "REJECTED" && updated.status === "REJECTED") {
-    const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+    const origin = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
     await sendClientBookingRejectedEmail({
       referenceNumber: updated.referenceNumber,
       vehicleName: updated.vehicleName,

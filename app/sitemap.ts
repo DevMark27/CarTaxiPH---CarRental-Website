@@ -2,13 +2,11 @@ import type { MetadataRoute } from "next";
 import { vehicles } from "@/lib/vehicles";
 
 function getBaseUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) {
-    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  const siteUrl = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL;
+  if (siteUrl && !siteUrl.includes(".vercel.app")) {
+    return siteUrl.replace(/\/$/, "");
   }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return "http://localhost:3000";
+  return "https://www.cartaxiph.com";
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

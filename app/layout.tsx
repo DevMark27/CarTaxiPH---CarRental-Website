@@ -16,15 +16,42 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://www.cartaxiph.com";
+const DEFAULT_TITLE = "CarTaxiPH | Car Rental with Driver for Trips & Travel";
+const DEFAULT_DESCRIPTION =
+  "Book reliable car rental services with CarTaxiPH for family trips, airport transfers, out-of-town travel, and more. Explore vehicles and request your booking today.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} | Car Rental in the Philippines`,
+    default: DEFAULT_TITLE,
     template: `%s | ${site.name}`,
   },
-  description: site.description,
-  icons: {
-    icon: "/images/cartaxiph-logo.png",
-    apple: "/images/cartaxiph-logo.png",
+  description: DEFAULT_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_PH",
+    url: SITE_URL,
+    siteName: site.name,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: "/images/scenes/Background.jpg",
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_TITLE,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/images/scenes/Background.jpg"],
   },
 };
 
