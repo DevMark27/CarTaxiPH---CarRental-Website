@@ -122,7 +122,7 @@ export function checkVehicleAvailabilityForPeriod(
   vehicleSlug: string,
   pickupDate: string,
   pickupTime: string,
-  durationDays = 1,
+  _durationDays = 1,
 ): { available: boolean; reason?: string } {
   const vehicle = getVehicle(vehicleSlug);
   if (!vehicle) return { available: false, reason: "Selected vehicle was not found." };
@@ -131,28 +131,8 @@ export function checkVehicleAvailabilityForPeriod(
   }
 
   const reqStart = new Date(`${pickupDate}T${pickupTime || "00:00"}`).getTime();
-  const safeDays = Math.max(1, Math.floor(durationDays) || 1);
-  const reqEnd = reqStart + safeDays * 24 * 60 * 60 * 1000;
   if (Number.isNaN(reqStart)) {
     return { available: false, reason: "Please select a valid pick-up date and time." };
-  }
-
-  const existing = readBookings();
-  const hasOverlap = existing.some((b) => {
-    if (b.vehicleSlug !== vehicleSlug) return false;
-    if (b.status === "REJECTED" || b.status === "COMPLETED") return false;
-    const bStart = new Date(`${b.pickupDate}T${b.pickupTime || "00:00"}`).getTime();
-    const bEnd = b.returnDate
-      ? new Date(`${b.returnDate}T${b.returnTime || "23:59"}`).getTime()
-      : bStart + Math.max(1, b.durationDays || 1) * 24 * 60 * 60 * 1000;
-    return reqStart < bEnd && reqEnd > bStart;
-  });
-
-  if (hasOverlap) {
-    return {
-      available: false,
-      reason: "This vehicle already has an active reservation overlapping your selected schedule.",
-    };
   }
 
   return { available: true };
