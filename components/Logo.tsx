@@ -15,7 +15,7 @@ export function Logo({
   return (
     <Link href="/" className="group inline-flex items-center" aria-label={`${site.name} home`}>
       <Image
-        src={isBadge ? "/images/cartaxiph-logo.png" : "/images/cartaxiph-wordmark.png"}
+        src={isBadge ? "/images/vehicles/badgeLogo.png" : "/images/cartaxiph-wordmark.png"}
         alt={isBadge ? `${site.name} emblem` : `${site.name} — 24/7 Reliable Safety`}
         width={isBadge ? 220 : 260}
         height={isBadge ? 136 : 64}

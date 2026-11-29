@@ -41,7 +41,7 @@ export function FinalCtaSection() {
       >
         <div className="max-w-2xl">
           <Image
-            src="/images/cartaxiph-logo.png"
+            src="/images/vehicles/badgeLogo.png"
             alt="CartaxiPH emblem"
             width={160}
             height={99}
