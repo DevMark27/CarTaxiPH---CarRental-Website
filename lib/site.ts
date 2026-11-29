@@ -6,8 +6,8 @@ export const site = {
   tagline: "Premium car rental across the Philippines",
   description:
     "Reliable Toyota and Mitsubishi rentals for airport transfers, family vacations, out-of-town trips, business travel, group tours and special occasions. Available for one-way or round trip.",
-  phone: "+63 914827291",
-  phoneHref: "tel:+639850547746",
+  phone: "+63 961 482 7291",
+  phoneHref: "tel:+639614827291",
   whatsappHref: "https://wa.me/639614827291",
   email: "Cartaxiph@gmail.com",
   address: "Pasay City, Metro Manila, Philippines",

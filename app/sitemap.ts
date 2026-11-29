@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { seoLandingList } from "@/lib/seo-pages";
 import { vehicles } from "@/lib/vehicles";
 
 function getBaseUrl() {
@@ -19,6 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/search`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
   ];
 
+  const seoRoutes: MetadataRoute.Sitemap = seoLandingList.map((page) => ({
+    url: `${baseUrl}/${page.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
   const vehicleRoutes: MetadataRoute.Sitemap = vehicles.map((v) => ({
     url: `${baseUrl}/fleet/${v.slug}`,
     lastModified: now,
@@ -26,5 +34,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...vehicleRoutes];
+  return [...staticRoutes, ...seoRoutes, ...vehicleRoutes];
 }

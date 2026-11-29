@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = "https://www.cartaxiph.com";
-const DEFAULT_TITLE = "CarTaxiPH | Car Rental with Driver for Trips & Travel";
+const DEFAULT_TITLE = "CartaxiPH | Car Rental in the Philippines";
 const DEFAULT_DESCRIPTION =
-  "Book reliable car rental services with CarTaxiPH for family trips, airport transfers, out-of-town travel, and more. Explore vehicles and request your booking today.";
+  "Book reliable car rentals and private transportation with CartaxiPH. Serving Manila, Pampanga, Baguio, Batangas, Tagaytay, and airport transfers.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -63,22 +63,26 @@ const organizationJsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "CarTaxiPH",
-      alternateName: ["CarTaxi PH", "CartaxiPH"],
+      name: "CartaxiPH",
+      alternateName: ["CarTaxiPH", "CarTaxi PH"],
       description: DEFAULT_DESCRIPTION,
       inLanguage: "en-PH",
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
     },
     {
       "@type": ["AutoRental", "Organization"],
       "@id": `${SITE_URL}/#organization`,
-      name: "CarTaxiPH",
-      alternateName: "CarTaxi PH",
-      url: SITE_URL,
+      name: "CartaxiPH",
+      alternateName: ["CarTaxiPH", "CarTaxi PH"],
+      url: `${SITE_URL}/`,
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/images/vehicles/badgeLogo.png`,
       },
       image: `${SITE_URL}/images/scenes/Background.jpg`,
+      email: site.email,
       description: site.description,
       address: {
         "@type": "PostalAddress",
@@ -86,10 +90,14 @@ const organizationJsonLd = {
         addressRegion: "Metro Manila",
         addressCountry: "PH",
       },
-      areaServed: {
-        "@type": "Country",
-        name: "Philippines",
-      },
+      areaServed: [
+        { "@type": "City", name: "Manila" },
+        { "@type": "AdministrativeArea", name: "Pampanga" },
+        { "@type": "City", name: "Baguio" },
+        { "@type": "AdministrativeArea", name: "Batangas" },
+        { "@type": "City", name: "Tagaytay" },
+        { "@type": "Country", name: "Philippines" },
+      ],
       openingHours: "Mo-Su 06:00-22:00",
     },
   ],

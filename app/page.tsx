@@ -25,7 +25,7 @@ const heroVehicles = heroSlugs
 
 const HOMEPAGE_TITLE = "CartaxiPH | Car Rental in the Philippines";
 const HOMEPAGE_DESCRIPTION =
-  "Book reliable car rental services with CarTaxiPH for family trips, airport transfers, out-of-town travel, and more. Explore vehicles and request your booking today.";
+  "Book reliable car rentals and private transportation with CartaxiPH. Serving Manila, Pampanga, Baguio, Batangas, Tagaytay, and airport transfers.";
 
 export const metadata: Metadata = {
   title: {
@@ -35,11 +35,15 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: "website",
     locale: "en_PH",
-    url: "https://www.cartaxiph.com",
-    siteName: "CarTaxiPH",
+    url: "https://www.cartaxiph.com/",
+    siteName: "CartaxiPH",
     title: HOMEPAGE_TITLE,
     description: HOMEPAGE_DESCRIPTION,
     images: [

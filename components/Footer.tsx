@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { seoLandingList } from "@/lib/seo-pages";
 import { site } from "@/lib/site";
 import { categories, vehicles, vehicleName } from "@/lib/vehicles";
 import { Logo } from "./Logo";
@@ -93,6 +94,21 @@ export function Footer() {
               {site.hours}
             </li>
           </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-5 py-5 sm:px-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
+            Popular Routes &amp; Services
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/65">
+            {seoLandingList.map((page) => (
+              <Link key={page.slug} href={`/${page.slug}`} className="transition-colors hover:text-white">
+                {page.breadcrumbLabel}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
 
