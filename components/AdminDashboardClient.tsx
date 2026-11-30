@@ -256,30 +256,32 @@ export function AdminDashboardClient() {
             </dl>
 
             {/* Uploaded Identification Documents (Admin-only secure links) */}
-            <div className="mt-5 border-t border-line pt-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-ink">
-                Identification ({selected.identification.idType} · {selected.identification.idNumber})
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {[
-                  { label: "Front ID", doc: selected.identification.frontDoc },
-                  { label: "Back ID", doc: selected.identification.backDoc },
-                  { label: "Supporting Doc", doc: selected.identification.supportingDoc },
-                ]
-                  .filter((item): item is { label: string; doc: NonNullable<typeof item.doc> } => Boolean(item.doc))
-                  .map(({ label, doc }) => (
-                    <a
-                      key={doc.id}
-                      href={`/api/uploads/${doc.storedName}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full border border-line bg-mist/60 px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-ink"
-                    >
-                      View {label} ({doc.originalName})
-                    </a>
-                  ))}
+            {selected.identification && (
+              <div className="mt-5 border-t border-line pt-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-ink">
+                  Identification ({selected.identification.idType} · {selected.identification.idNumber})
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {[
+                    { label: "Front ID", doc: selected.identification.frontDoc },
+                    { label: "Back ID", doc: selected.identification.backDoc },
+                    { label: "Supporting Doc", doc: selected.identification.supportingDoc },
+                  ]
+                    .filter((item): item is { label: string; doc: NonNullable<typeof item.doc> } => Boolean(item.doc))
+                    .map(({ label, doc }) => (
+                      <a
+                        key={doc.id}
+                        href={`/api/uploads/${doc.storedName}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-full border border-line bg-mist/60 px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-ink"
+                      >
+                        View {label} ({doc.originalName})
+                      </a>
+                    ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Admin Actions */}
             <div className="mt-6 space-y-4 border-t border-line pt-5">

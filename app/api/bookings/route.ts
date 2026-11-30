@@ -94,9 +94,10 @@ export async function POST(request: Request) {
     if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || mobile.length !== 11) {
       return NextResponse.json({ error: "Valid personal information fields (including an 11-digit mobile number) are required." }, { status: 400 });
     }
-    if (!idType || !frontDoc?.storedName || !SAFE_STORED_NAME.test(String(frontDoc.storedName))) {
-      return NextResponse.json({ error: "Valid mandatory front identification document is required." }, { status: 400 });
-    }
+
+    const hasValidIdentification = Boolean(
+      idType && frontDoc?.storedName && SAFE_STORED_NAME.test(String(frontDoc.storedName)),
+    );
 
     // Recheck vehicle availability before saving
     const availability = checkVehicleAvailabilityForPeriod(
@@ -165,13 +166,17 @@ export async function POST(request: Request) {
         emergencyContactName: String(customer.emergencyContactName || "").trim() || undefined,
         emergencyContactNumber: String(customer.emergencyContactNumber || "").trim() || undefined,
       },
-      identification: {
-        idType,
-        idNumber,
-        frontDoc,
-        backDoc: identification.backDoc || undefined,
-        supportingDoc: identification.supportingDoc || undefined,
-      },
+      ...(hasValidIdentification
+        ? {
+            identification: {
+              idType,
+              idNumber,
+              frontDoc,
+              backDoc: identification.backDoc || undefined,
+              supportingDoc: identification.supportingDoc || undefined,
+            },
+          }
+        : {}),
     };
 
     existing.push(newBooking);

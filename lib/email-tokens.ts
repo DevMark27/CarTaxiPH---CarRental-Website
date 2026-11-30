@@ -27,7 +27,7 @@ export type BookingEmailSummary = {
     emergencyContactName?: string;
     emergencyContactNumber?: string;
   };
-  identification: {
+  identification?: {
     idType: string;
     idNumber: string;
   };

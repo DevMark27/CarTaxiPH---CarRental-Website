@@ -50,7 +50,7 @@ export type BookingRecord = {
     emergencyContactName?: string;
     emergencyContactNumber?: string;
   };
-  identification: {
+  identification?: {
     idType: string;
     idNumber: string;
     frontDoc: UploadedDoc;

@@ -86,7 +86,7 @@ export function buildOwnerBookingRequestEmail(params: {
       <tr><td style="padding:6px 0;color:#71717a;">Mobile</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.customer.mobile)}</td></tr>
       ${booking.customer.address ? `<tr><td style="padding:6px 0;color:#71717a;">Address</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.customer.address)}</td></tr>` : ""}
       ${booking.customer.emergencyContactName ? `<tr><td style="padding:6px 0;color:#71717a;">Emergency Contact</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.customer.emergencyContactName)} (${escapeHtml(booking.customer.emergencyContactNumber)})</td></tr>` : ""}
-      <tr><td style="padding:6px 0;color:#71717a;">ID Provided</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.identification.idType)}${booking.identification.idNumber ? ` (${escapeHtml(booking.identification.idNumber)})` : ""}</td></tr>
+      ${booking.identification?.idType ? `<tr><td style="padding:6px 0;color:#71717a;">ID Provided</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.identification.idType)}${booking.identification.idNumber ? ` (${escapeHtml(booking.identification.idNumber)})` : ""}</td></tr>` : ""}
     </table>
 
     <p style="margin:0 0 10px;font-size:13px;color:#52525b;">

@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { BookingRecord, UploadedDoc } from "@/lib/bookings";
+import type { BookingRecord } from "@/lib/bookings";
 import { site } from "@/lib/site";
 import {
   categories,
@@ -32,38 +32,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const STEPS = [
   { id: 0, title: "Trip Details" },
   { id: 1, title: "Personal Information" },
-  { id: 2, title: "Identification" },
-  { id: 3, title: "Review Booking" },
-  { id: 4, title: "Submit Reservation" },
+  { id: 2, title: "Review & Submit" },
 ] as const;
 
-type DocSlot = "front" | "back" | "supporting";
-
-type DocUploadState = {
-  doc: UploadedDoc | null;
-  previewUrl: string | null;
-  uploading: boolean;
-  progress: number;
-  error: string;
-};
-
-const emptyDocState = (): DocUploadState => ({
-  doc: null,
-  previewUrl: null,
-  uploading: false,
-  progress: 0,
-  error: "",
-});
-
 type FieldErrors = Record<string, string>;
-
-const ID_TYPES = [
-  "Driver's License",
-  "Philippine National ID (PhilSys)",
-  "Passport",
-  "UMID / SSS ID",
-  "PRC ID",
-];
 
 function todayLocalISO(): string {
   const now = new Date();
@@ -71,16 +43,6 @@ function todayLocalISO(): string {
   const m = String(now.getMonth() + 1).padStart(2, "0");
   const d = String(now.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
-}
-
-function UploadGlyph() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="17 8 12 3 7 8" />
-      <line x1="12" y1="3" x2="12" y2="15" />
-    </svg>
-  );
 }
 
 export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: string }) {
@@ -132,15 +94,7 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
   const [emergencyContactName, setEmergencyContactName] = useState("");
   const [emergencyContactNumber, setEmergencyContactNumber] = useState("");
 
-  // Step 3: Identification
-  const [idType, setIdType] = useState(ID_TYPES[0]);
-  const [idNumber, setIdNumber] = useState("");
-  const [frontState, setFrontState] = useState<DocUploadState>(emptyDocState);
-  const [backState, setBackState] = useState<DocUploadState>(emptyDocState);
-  const [supportingState, setSupportingState] = useState<DocUploadState>(emptyDocState);
-  const [draggingSlot, setDraggingSlot] = useState<DocSlot | null>(null);
-
-  // Step 5: Submit Reservation
+  // Step 4: Submit Reservation
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -245,12 +199,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
     }
 
     if (step === 2) {
-      if (!idType) nextErrors.idType = "Please select an identification type.";
-      if (!idNumber.trim()) nextErrors.idNumber = "Please enter your ID number.";
-      if (!frontState.doc) nextErrors.frontDoc = "Please upload the front side of your ID to continue.";
-    }
-
-    if (step === 4) {
       if (!agreedTerms) nextErrors.agreedTerms = "Please accept the rental terms and conditions to submit.";
     }
 
@@ -291,112 +239,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
     scrollToWizardTop();
   }
 
-  function getDocSetter(slot: DocSlot) {
-    if (slot === "front") return setFrontState;
-    if (slot === "back") return setBackState;
-    return setSupportingState;
-  }
-
-  function uploadFile(slot: DocSlot, file: File) {
-    const setSlot = getDocSetter(slot);
-    const allowed = ["image/jpeg", "image/jpg", "image/png", "application/pdf"];
-    if (!allowed.includes(file.type)) {
-      setSlot((prev) => ({
-        ...prev,
-        error: "Unsupported format. Please upload JPG, JPEG, PNG, or PDF.",
-      }));
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setSlot((prev) => ({ ...prev, error: "File exceeds the 5 MB limit." }));
-      return;
-    }
-
-    const previewUrl = file.type.startsWith("image/") ? URL.createObjectURL(file) : null;
-    setSlot({ doc: null, previewUrl, uploading: true, progress: 15, error: "" });
-    if (slot === "front") clearError("frontDoc");
-
-    const formData = new FormData();
-    formData.append("file", file);
-
-    const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/uploads");
-
-    xhr.upload.onprogress = (ev) => {
-      if (ev.lengthComputable) {
-        const pct = Math.min(95, Math.round((ev.loaded / ev.total) * 100));
-        setSlot((prev) => ({ ...prev, progress: pct }));
-      }
-    };
-
-    xhr.onload = () => {
-      try {
-        const data = JSON.parse(xhr.responseText);
-        if (xhr.status >= 200 && xhr.status < 300) {
-          setSlot({
-            doc: data as UploadedDoc,
-            previewUrl,
-            uploading: false,
-            progress: 100,
-            error: "",
-          });
-        } else {
-          if (previewUrl) URL.revokeObjectURL(previewUrl);
-          setSlot({
-            doc: null,
-            previewUrl: null,
-            uploading: false,
-            progress: 0,
-            error: data.error || "Upload failed.",
-          });
-        }
-      } catch {
-        if (previewUrl) URL.revokeObjectURL(previewUrl);
-        setSlot({
-          doc: null,
-          previewUrl: null,
-          uploading: false,
-          progress: 0,
-          error: "Upload failed.",
-        });
-      }
-    };
-
-    xhr.onerror = () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      setSlot({
-        doc: null,
-        previewUrl: null,
-        uploading: false,
-        progress: 0,
-        error: "Network error during upload.",
-      });
-    };
-
-    xhr.send(formData);
-  }
-
-  function handleFileInput(slot: DocSlot, e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (file) uploadFile(slot, file);
-  }
-
-  function handleDrop(slot: DocSlot, e: DragEvent<HTMLLabelElement>) {
-    e.preventDefault();
-    setDraggingSlot(null);
-    const file = e.dataTransfer.files?.[0];
-    if (file) uploadFile(slot, file);
-  }
-
-  function removeDoc(slot: DocSlot) {
-    const setSlot = getDocSetter(slot);
-    setSlot((prev) => {
-      if (prev.previewUrl) URL.revokeObjectURL(prev.previewUrl);
-      return emptyDocState();
-    });
-  }
-
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (activeStep < STEPS.length - 1) {
@@ -407,10 +249,10 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
     if (submitting) return;
     setSubmitError("");
 
-    const validFinal = await validateStep(4);
+    const validFinal = await validateStep(2);
     if (!validFinal) return;
 
-    for (const p of [0, 1, 2]) {
+    for (const p of [0, 1]) {
       const ok = await validateStep(p);
       if (!ok) {
         setActiveStep(p);
@@ -441,13 +283,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
             emergencyContactName: emergencyContactName.trim() || undefined,
             emergencyContactNumber: emergencyContactNumber.trim() || undefined,
           },
-          identification: {
-            idType,
-            idNumber: idNumber.trim(),
-            frontDoc: frontState.doc,
-            backDoc: backState.doc || undefined,
-            supportingDoc: supportingState.doc || undefined,
-          },
         }),
       });
 
@@ -457,7 +292,7 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
         return;
       }
 
-      setCompletedSteps({ 0: true, 1: true, 2: true, 3: true, 4: true });
+      setCompletedSteps({ 0: true, 1: true, 2: true });
       setConfirmedBooking(data.booking as BookingRecord);
       scrollToWizardTop();
     } catch {
@@ -1158,7 +993,7 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
               </motion.section>
             )}
 
-            {/* STEP 3: IDENTIFICATION */}
+            {/* STEP 3: REVIEW & SUBMIT */}
             {activeStep === 2 && (
               <motion.section
                 key="stage-2"
@@ -1167,165 +1002,9 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
                 exit={prefersReducedMotion ? undefined : { opacity: 0, x: direction * -16 }}
                 transition={{ duration: 0.22, ease }}
               >
-                <h2 className="text-xl font-semibold text-ink">Verify your identity</h2>
+                <h2 className="text-xl font-semibold text-ink">Review &amp; submit your reservation</h2>
                 <p className="mt-1 text-sm text-muted">
-                  Upload the required identification documents to help us process your booking.
-                </p>
-
-                <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  <label className={labelCls}>
-                    Identification type *
-                    <select
-                      value={idType}
-                      onChange={(e) => {
-                        setIdType(e.target.value);
-                        clearError("idType");
-                      }}
-                      className={inputCls}
-                    >
-                      {ID_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-
-                  <label className={labelCls}>
-                    ID number *
-                    <input
-                      required
-                      value={idNumber}
-                      onChange={(e) => {
-                        setIdNumber(e.target.value);
-                        clearError("idNumber");
-                      }}
-                      placeholder="e.g. N01-23-456789"
-                      className={`${inputCls} ${errors.idNumber ? "border-error" : ""}`}
-                    />
-                    {errors.idNumber && <span className="mt-1 block text-xs text-error">{errors.idNumber}</span>}
-                  </label>
-                </div>
-
-                <div className="mt-6 space-y-5 divide-y divide-line">
-                  {(
-                    [
-                      { slot: "front" as const, title: "Front Side of ID", required: true, state: frontState },
-                      { slot: "back" as const, title: "Back Side of ID", required: false, state: backState },
-                      {
-                        slot: "supporting" as const,
-                        title: "Additional Supporting Document",
-                        required: false,
-                        state: supportingState,
-                      },
-                    ]
-                  ).map(({ slot, title, required, state }) => (
-                    <div key={slot} className="pt-5 first:pt-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-medium text-ink">
-                          {title}{" "}
-                          <span className={`ml-1 text-xs font-semibold ${required ? "text-brand" : "text-muted"}`}>
-                            ({required ? "Required" : "Optional"})
-                          </span>
-                        </span>
-                        {state.doc && (
-                          <button
-                            type="button"
-                            onClick={() => removeDoc(slot)}
-                            className="text-xs font-semibold text-charcoal underline-offset-4 hover:text-ink hover:underline"
-                          >
-                            Remove
-                          </button>
-                        )}
-                      </div>
-
-                      {state.uploading && (
-                        <div className="mt-3">
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-line">
-                            <div className="h-full bg-brand transition-all duration-200" style={{ width: `${state.progress}%` }} />
-                          </div>
-                          <p className="mt-1 text-xs text-muted">Uploading securely... {state.progress}%</p>
-                        </div>
-                      )}
-
-                      {state.doc ? (
-                        <motion.div
-                          initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="mt-3 flex items-center gap-3 rounded-lg border border-line bg-mist/30 p-3"
-                        >
-                          {state.previewUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={state.previewUrl} alt={`${title} preview`} className="h-11 w-14 rounded object-cover" />
-                          ) : (
-                            <span className="grid h-11 w-14 place-items-center rounded bg-white text-xs font-bold text-ink">
-                              PDF
-                            </span>
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-semibold text-ink">{state.doc.originalName}</p>
-                            <p className="flex items-center gap-1 text-[11px] text-emerald-700">
-                              <CheckIcon width={12} height={12} /> Uploaded · {(state.doc.size / 1024).toFixed(0)} KB
-                            </p>
-                          </div>
-                          <label className="cursor-pointer rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:border-ink">
-                            Replace
-                            <input
-                              type="file"
-                              accept=".jpg,.jpeg,.png,.pdf"
-                              onChange={(e) => handleFileInput(slot, e)}
-                              className="hidden"
-                            />
-                          </label>
-                        </motion.div>
-                      ) : (
-                        !state.uploading && (
-                          <label
-                            onDragOver={(e) => {
-                              e.preventDefault();
-                              setDraggingSlot(slot);
-                            }}
-                            onDragLeave={() => setDraggingSlot(null)}
-                            onDrop={(e) => handleDrop(slot, e)}
-                            className={`mt-3 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed px-4 py-5 text-center text-xs transition ${
-                              draggingSlot === slot
-                                ? "border-brand bg-brand/5 text-ink"
-                                : "border-charcoal/25 bg-mist/20 text-muted hover:border-brand hover:bg-white hover:text-ink"
-                            }`}
-                          >
-                            <UploadGlyph />
-                            <span className="font-medium">Drag and drop or click to upload</span>
-                            <span className="text-[11px] text-muted">JPG, JPEG, PNG, or PDF (max 5 MB)</span>
-                            <input
-                              type="file"
-                              accept=".jpg,.jpeg,.png,.pdf"
-                              onChange={(e) => handleFileInput(slot, e)}
-                              className="hidden"
-                            />
-                          </label>
-                        )
-                      )}
-
-                      {state.error && <p className="mt-2 text-xs font-medium text-brand">{state.error}</p>}
-                    </div>
-                  ))}
-                  {errors.frontDoc && <p className="text-xs font-medium text-brand">{errors.frontDoc}</p>}
-                </div>
-              </motion.section>
-            )}
-
-            {/* STEP 4: REVIEW BOOKING */}
-            {activeStep === 3 && (
-              <motion.section
-                key="stage-3"
-                initial={prefersReducedMotion ? false : { opacity: 0, x: direction * 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, x: direction * -16 }}
-                transition={{ duration: 0.22, ease }}
-              >
-                <h2 className="text-xl font-semibold text-ink">Review your reservation</h2>
-                <p className="mt-1 text-sm text-muted">
-                  Double-check your details below before proceeding to submission.
+                  Double-check your details below, accept the terms, and submit your reservation request.
                 </p>
 
                 <div className="mt-6 divide-y divide-line border-y border-line text-sm">
@@ -1387,37 +1066,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
                   </div>
 
                   <div className="py-4">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Identification Documents</h3>
-                      <button type="button" onClick={() => setActiveStep(2)} className="text-xs font-semibold text-charcoal underline-offset-4 hover:text-ink hover:underline">
-                        Edit
-                      </button>
-                    </div>
-                    <ul className="mt-2.5 space-y-1 text-xs">
-                      <li className="flex justify-between gap-2">
-                        <span className="text-muted">{idType}</span>
-                        <span className="font-medium text-ink">{idNumber}</span>
-                      </li>
-                      <li className="flex justify-between gap-2">
-                        <span className="text-muted">Front ID</span>
-                        <span className="font-medium text-emerald-700">{frontState.doc?.originalName}</span>
-                      </li>
-                      {backState.doc && (
-                        <li className="flex justify-between gap-2">
-                          <span className="text-muted">Back ID</span>
-                          <span className="font-medium text-emerald-700">{backState.doc.originalName}</span>
-                        </li>
-                      )}
-                      {supportingState.doc && (
-                        <li className="flex justify-between gap-2">
-                          <span className="text-muted">Supporting Document</span>
-                          <span className="font-medium text-emerald-700">{supportingState.doc.originalName}</span>
-                        </li>
-                      )}
-                    </ul>
-                  </div>
-
-                  <div className="py-4">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Quotation</h3>
                     <p className="mt-2 text-sm text-ink">
                       Distance-based quote declared by the owner via{" "}
@@ -1433,45 +1081,6 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
                     </p>
                   </div>
                 </div>
-              </motion.section>
-            )}
-
-            {/* STEP 5: SUBMIT RESERVATION */}
-            {activeStep === 4 && (
-              <motion.section
-                key="stage-4"
-                initial={prefersReducedMotion ? false : { opacity: 0, x: direction * 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, x: direction * -16 }}
-                transition={{ duration: 0.22, ease }}
-              >
-                <h2 className="text-xl font-semibold text-ink">You&apos;re almost ready!</h2>
-                <p className="mt-1 text-sm text-muted">
-                  Accept the terms below and submit your reservation request.
-                </p>
-
-                <dl className="mt-6 divide-y divide-line border-y border-line text-sm">
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-muted">Vehicle</dt>
-                    <dd className="font-semibold text-ink">{vehicle.year} {vehicleName(vehicle)}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-muted">Route</dt>
-                    <dd className="text-right font-medium text-ink">{pickup} → {dropoff}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-muted">Schedule</dt>
-                    <dd className="font-medium text-ink">{start} · {startTime}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-muted">Renter</dt>
-                    <dd className="font-medium text-ink">{fullName} · {mobile}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-muted">Initial status</dt>
-                    <dd className="font-semibold text-warning">Pending Admin Confirmation</dd>
-                  </div>
-                </dl>
 
                 <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-mist/30 p-4 text-xs text-ink">
                   <input
@@ -1516,7 +1125,7 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
               <button
                 type="button"
                 onClick={handleNextStep}
-                disabled={checkingAvailability || frontState.uploading || backState.uploading || supportingState.uploading}
+                disabled={checkingAvailability}
                 className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
               >
                 {checkingAvailability ? "Checking..." : "Continue"}
