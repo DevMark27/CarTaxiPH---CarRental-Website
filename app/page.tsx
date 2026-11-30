@@ -22,9 +22,9 @@ const heroVehicles = heroSlugs
   .map((s) => vehicles.find((v) => v.slug === s))
   .filter((v): v is NonNullable<typeof v> => Boolean(v));
 
-const HOMEPAGE_TITLE = "CartaxiPH | Car Rental in the Philippines";
+const HOMEPAGE_TITLE = "CartaxiPH | Car Rental & Private Transportation";
 const HOMEPAGE_DESCRIPTION =
-  "Book reliable car rentals and private transportation with CartaxiPH. Serving Manila, Pampanga, Baguio, Batangas, Tagaytay, and airport transfers.";
+  "Car rental and private transportation services for local and long-distance travel in the Philippines.";
 
 export const metadata: Metadata = {
   title: {

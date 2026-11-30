@@ -17,15 +17,16 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = "https://www.cartaxiph.com";
-const DEFAULT_TITLE = "CartaxiPH | Car Rental in the Philippines";
+const DEFAULT_TITLE = "CartaxiPH | Car Rental & Private Transportation";
 const DEFAULT_DESCRIPTION =
-  "Book reliable car rentals and private transportation with CartaxiPH. Serving Manila, Pampanga, Baguio, Batangas, Tagaytay, and airport transfers.";
+  "Car rental and private transportation services for local and long-distance travel in the Philippines.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: "CartaxiPH",
   title: {
     default: DEFAULT_TITLE,
-    template: `%s | ${site.name}`,
+    template: "%s | CartaxiPH",
   },
   description: DEFAULT_DESCRIPTION,
   robots: {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PH",
     url: SITE_URL,
-    siteName: site.name,
+    siteName: "CartaxiPH",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     images: [

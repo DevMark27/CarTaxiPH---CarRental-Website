@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "CarTaxiPH",
-    short_name: "CarTaxiPH",
+    name: "CartaxiPH",
+    short_name: "CartaxiPH",
     description:
       "Book reliable car rental services with CarTaxiPH for family trips, airport transfers, out-of-town travel, and more.",
     start_url: "/",
