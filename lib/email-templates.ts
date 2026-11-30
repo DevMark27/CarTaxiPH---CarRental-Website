@@ -74,7 +74,7 @@ export function buildOwnerBookingRequestEmail(params: {
       ${booking.pickupAddress ? `<tr><td style="padding:6px 0;color:#71717a;">Landmark</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.pickupAddress)}</td></tr>` : ""}
       <tr><td style="padding:6px 0;color:#71717a;">Drop-off Location</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.dropoffLocation)}</td></tr>
       <tr><td style="padding:6px 0;color:#71717a;">Pick-up Schedule</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.pickupDate)} at ${escapeHtml(booking.pickupTime)}</td></tr>
-      <tr><td style="padding:6px 0;color:#71717a;">Return Schedule</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.returnDate)} at ${escapeHtml(booking.returnTime)}</td></tr>
+      <tr><td style="padding:6px 0;color:#71717a;">Return Date</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.returnDate)}</td></tr>
       <tr><td style="padding:6px 0;color:#71717a;">Passengers</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.passengers)}</td></tr>
       ${booking.tripNotes ? `<tr><td style="padding:6px 0;color:#71717a;">Trip Notes</td><td style="padding:6px 0;color:#18181b;">${escapeHtml(booking.tripNotes)}</td></tr>` : ""}
     </table>
@@ -178,7 +178,7 @@ export function buildClientBookingApprovedEmail(params: {
       <tr><td style="padding:10px 14px;color:#71717a;border-top:1px solid #e4e4e7;">Pick-up</td><td style="padding:10px 14px;border-top:1px solid #e4e4e7;color:#18181b;">${escapeHtml(params.pickupLocation)}</td></tr>
       <tr><td style="padding:10px 14px;color:#71717a;border-top:1px solid #e4e4e7;">Drop-off</td><td style="padding:10px 14px;border-top:1px solid #e4e4e7;color:#18181b;">${escapeHtml(params.dropoffLocation)}</td></tr>
       <tr><td style="padding:10px 14px;color:#71717a;border-top:1px solid #e4e4e7;">Pick-up Schedule</td><td style="padding:10px 14px;border-top:1px solid #e4e4e7;color:#18181b;">${escapeHtml(params.pickupDate)} at ${escapeHtml(params.pickupTime)}</td></tr>
-      <tr><td style="padding:10px 14px;color:#71717a;border-top:1px solid #e4e4e7;">Return Schedule</td><td style="padding:10px 14px;border-top:1px solid #e4e4e7;color:#18181b;">${escapeHtml(params.returnDate)} at ${escapeHtml(params.returnTime)}</td></tr>
+      <tr><td style="padding:10px 14px;color:#71717a;border-top:1px solid #e4e4e7;">Return Date</td><td style="padding:10px 14px;border-top:1px solid #e4e4e7;color:#18181b;">${escapeHtml(params.returnDate)}</td></tr>
     </table>
     <p style="margin:0;font-size:14px;line-height:1.6;color:#27272a;">
       Our team will reach out shortly with your assigned driver details. If you need any updates, call <strong>${escapeHtml(site.phone)}</strong> or
@@ -299,10 +299,7 @@ export function buildOwnerBookingAcceptedEmail(
   ]);
 
   if (params.returnDate) {
-    bookingRows.push([
-      "Return Date & Time",
-      params.returnTime ? `${params.returnDate} at ${params.returnTime}` : params.returnDate,
-    ]);
+    bookingRows.push(["Return Date", params.returnDate]);
   }
 
   if (typeof params.estimatedTotal === "number" && params.estimatedTotal > 0) {
