@@ -12,7 +12,31 @@ import {
   type OwnerBookingAcceptedEmailParams,
 } from "@/lib/email-templates";
 
-export const OWNER_EMAIL = process.env.OWNER_EMAIL || "sanjorjomarkangelo020727@gmail.com";
+const DEFAULT_OWNER_EMAILS = [
+  "sanjorjomarkangelo020727@gmail.com",
+  "Cartaxiph@gmail.com",
+];
+
+function parseOwnerEmails(): string[] {
+  const fromEnv = (process.env.OWNER_EMAIL || "")
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+
+  const merged: string[] = [];
+  const seen = new Set<string>();
+  for (const email of [...fromEnv, ...DEFAULT_OWNER_EMAILS]) {
+    const key = email.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      merged.push(email);
+    }
+  }
+  return merged;
+}
+
+export const OWNER_EMAILS = parseOwnerEmails();
+export const OWNER_EMAIL = OWNER_EMAILS[0];
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "CarTaxi PH <onboarding@resend.dev>";
 
 export { verifyBookingActionToken, type BookingEmailSummary };
@@ -22,7 +46,7 @@ export function verifyBookingAcceptToken(bookingId: string, token: string) {
 }
 
 async function sendResendEmail(params: {
-  to: string;
+  to: string | string[];
   subject: string;
   html: string;
   replyTo?: string;
@@ -33,6 +57,8 @@ async function sendResendEmail(params: {
     return { ok: false, error: "RESEND_API_KEY is not configured." };
   }
 
+  const recipients = Array.isArray(params.to) ? params.to : [params.to];
+
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -42,7 +68,7 @@ async function sendResendEmail(params: {
       },
       body: JSON.stringify({
         from: RESEND_FROM_EMAIL,
-        to: [params.to],
+        to: recipients,
         subject: params.subject,
         html: params.html,
         ...(params.replyTo ? { reply_to: params.replyTo } : {}),
@@ -83,7 +109,7 @@ export async function sendOwnerBookingNotification(
   });
 
   return sendResendEmail({
-    to: OWNER_EMAIL,
+    to: OWNER_EMAILS,
     subject,
     html,
     replyTo: booking.customer.email,
@@ -154,7 +180,7 @@ export async function sendOwnerBookingAcceptedEmail(
 ): Promise<{ ok: boolean; error?: string }> {
   const { subject, html } = buildOwnerBookingAcceptedEmail(params);
   return sendResendEmail({
-    to: OWNER_EMAIL,
+    to: OWNER_EMAILS,
     subject,
     html,
     replyTo: params.customerEmail,
