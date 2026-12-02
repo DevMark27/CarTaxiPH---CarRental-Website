@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = "https://www.cartaxiph.com";
-const DEFAULT_TITLE = "CartaxiPH | Car Rental & Private Transportation";
+const DEFAULT_TITLE = "Affordable Car Rental in the Philippines | CartaxiPH";
 const DEFAULT_DESCRIPTION =
-  "Car rental and private transportation services for local and long-distance travel in the Philippines.";
+  "Discover affordable, budget-friendly car rental and transportation in the Philippines with CartaxiPH. Convenient rides for family, friends, and business trips.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
