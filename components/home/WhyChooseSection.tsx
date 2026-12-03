@@ -33,7 +33,7 @@ const features = [
     icon: PhoneIcon,
     title: "Customer Support",
     description:
-      "Speak directly with our local team by phone or email daily from 6:00 AM to 10:00 PM for itinerary updates or assistance.",
+      "Speak directly with our local team by phone or email 24/7 for itinerary updates or assistance.",
   },
 ];
 

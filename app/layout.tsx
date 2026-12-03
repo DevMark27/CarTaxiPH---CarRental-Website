@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 const SITE_URL = "https://www.cartaxiph.com";
 const DEFAULT_TITLE = "Affordable Car Rental in the Philippines | CartaxiPH";
 const DEFAULT_DESCRIPTION =
-  "Discover affordable, budget-friendly car rental and transportation in the Philippines with CartaxiPH. Convenient rides for family, friends, and business trips.";
+  "Always available 24/7 for affordable, budget-friendly car rental and transportation in the Philippines with CartaxiPH. Great for family, friends, and business.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -99,7 +99,6 @@ const organizationJsonLd = {
         { "@type": "City", name: "Tagaytay" },
         { "@type": "Country", name: "Philippines" },
       ],
-      openingHours: "Mo-Su 00:00-23:59",
     },
   ],
 };

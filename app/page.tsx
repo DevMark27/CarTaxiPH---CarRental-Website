@@ -24,7 +24,7 @@ const heroVehicles = heroSlugs
 
 const HOMEPAGE_TITLE = "Affordable Car Rental in the Philippines | CartaxiPH";
 const HOMEPAGE_DESCRIPTION =
-  "Discover affordable, budget-friendly car rental and transportation in the Philippines with CartaxiPH. Convenient rides for family, friends, and business trips.";
+  "Always available 24/7 for affordable, budget-friendly car rental and transportation in the Philippines with CartaxiPH. Great for family, friends, and business.";
 
 export const metadata: Metadata = {
   title: {
