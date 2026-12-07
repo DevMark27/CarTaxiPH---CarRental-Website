@@ -3,7 +3,7 @@
  */
 export const site = {
   name: "CarTaxiPH",
-  tagline: "Premium car rental across the Philippines",
+  tagline: "Affordable car rental with driver across the Philippines",
   description:
     "Reliable Toyota and Mitsubishi rentals for airport transfers, family vacations, out-of-town trips, business travel, group tours and special occasions. Available for one-way or round trip.",
   phone: "+63 961 482 7291",

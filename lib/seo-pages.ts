@@ -35,7 +35,7 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
   "car-rental-manila": {
     slug: "car-rental-manila",
     breadcrumbLabel: "Car Rental Manila",
-    metaTitle: "Car Rental Manila & Metro Manila Private Driver",
+    metaTitle: "Affordable Car Rental Manila with Driver",
     metaDescription:
       "Book reliable car rentals in Manila with a professional driver. CartaxiPH serves Makati, BGC, Pasay, Quezon City, and NAIA terminals for business and family travel.",
     eyebrow: "Metro Manila Service",
@@ -141,7 +141,7 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
     breadcrumbLabel: "Manila to Pampanga",
     metaTitle: "Car Transfer Manila to Pampanga & Pampanga to Manila",
     metaDescription:
-      "Book a private car transfer from Manila to Pampanga or car service from Pampanga to Manila via NLEX. Easy passenger booking with CartaxiPH.",
+      "Book an affordable car transfer from Manila to Pampanga or car service from Pampanga to Manila via NLEX. Easy passenger booking with CartaxiPH.",
     eyebrow: "NLEX Express Route",
     h1: "Private Car Transfer: Manila to Pampanga & Pampanga to Manila",
     intro:
@@ -192,7 +192,7 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
     breadcrumbLabel: "Airport Transfer",
     metaTitle: "NAIA Transport, NAIA Taxi & Clark Airport Transfer",
     metaDescription:
-      "Book reliable NAIA transport and private airport transfers in the Philippines with CartaxiPH. Door-to-door rides for NAIA Terminals 1–3, NAIA to Pampanga, and Clark Airport.",
+      "Book reliable NAIA transport and affordable airport transfers in the Philippines with CartaxiPH. Door-to-door rides for NAIA Terminals 1–3, NAIA to Pampanga, and Clark Airport.",
     eyebrow: "NAIA & Clark Transfers",
     h1: "Private Airport Transfer & NAIA Transport",
     intro:
@@ -242,9 +242,9 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
   "manila-to-baguio": {
     slug: "manila-to-baguio",
     breadcrumbLabel: "Manila to Baguio",
-    metaTitle: "Car Rental Manila to Baguio — Private Transportation",
+    metaTitle: "Affordable Car Rental Manila to Baguio with Driver",
     metaDescription:
-      "Book private transportation and car rental from Manila to Baguio with CartaxiPH. Travel safely up Kennon or Marcos Highway with an experienced driver.",
+      "Book an affordable car rental from Manila to Baguio with CartaxiPH. Safe, comfortable rides up Kennon or Marcos Highway with an experienced driver.",
     eyebrow: "North Luzon Mountain Route",
     h1: "Car Rental Manila to Baguio — Private Mountain Transportation",
     intro:
@@ -293,9 +293,9 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
   "manila-to-batangas": {
     slug: "manila-to-batangas",
     breadcrumbLabel: "Manila to Batangas",
-    metaTitle: "Manila to Batangas Car Taxi & Private Resort Transfers",
+    metaTitle: "Manila to Batangas Car Taxi & Affordable Resort Transfers",
     metaDescription:
-      "Reserve a private Manila to Batangas car taxi and resort transfer with CartaxiPH. Convenient rides to Batangas Port, Nasugbu, Laiya, and Anilao resorts.",
+      "Reserve an affordable Manila to Batangas car taxi and resort transfer with CartaxiPH. Convenient rides to Batangas Port, Nasugbu, Laiya, and Anilao resorts.",
     eyebrow: "South Luzon Beach & Port Route",
     h1: "Manila to Batangas Car Taxi & Private Resort Transfers",
     intro:
@@ -346,7 +346,7 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
     breadcrumbLabel: "Manila to Tagaytay",
     metaTitle: "Car Rental Manila to Tagaytay — Day Trips & Getaways",
     metaDescription:
-      "Book private transportation and car rental from Manila to Tagaytay with CartaxiPH. Comfortable rides for weekend getaways, weddings, and family dining trips.",
+      "Book an affordable car rental from Manila to Tagaytay with CartaxiPH. Comfortable rides for weekend getaways, weddings, and family dining trips.",
     eyebrow: "Tagaytay Ridge Getaway",
     h1: "Car Rental Manila to Tagaytay — Private Weekend & Day Trips",
     intro:
@@ -395,9 +395,9 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
   "naia-to-pampanga": {
     slug: "naia-to-pampanga",
     breadcrumbLabel: "NAIA to Pampanga",
-    metaTitle: "NAIA to Pampanga Private Car & NAIA Transport",
+    metaTitle: "NAIA to Pampanga Car Service & NAIA Transport",
     metaDescription:
-      "Book reliable NAIA to Pampanga private car transport with CartaxiPH. Comfortable airport pickup from NAIA Terminals 1, 2, 3, and 4 straight to Clark, Angeles City, or San Fernando.",
+      "Book reliable NAIA to Pampanga car transport with CartaxiPH. Comfortable airport pickup from NAIA Terminals 1, 2, 3, and 4 straight to Clark, Angeles City, or San Fernando.",
     eyebrow: "NAIA Airport to Pampanga",
     h1: "NAIA to Pampanga Private Car & Airport Transport",
     intro:
@@ -446,9 +446,9 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
   "clark-airport-transfer": {
     slug: "clark-airport-transfer",
     breadcrumbLabel: "Clark Airport Transfer",
-    metaTitle: "Clark Airport Transfer to Manila & Private Car Service",
+    metaTitle: "Clark Airport Transfer to Manila & Affordable Car Service",
     metaDescription:
-      "Book a private Clark transfer to Manila with CartaxiPH. Reliable Clark Airport service from CRK to NAIA, Makati, BGC, Quezon City, and Pampanga.",
+      "Book an affordable Clark transfer to Manila with CartaxiPH. Reliable Clark Airport service from CRK to NAIA, Makati, BGC, Quezon City, and Pampanga.",
     eyebrow: "Clark International Airport (CRK)",
     h1: "Clark Airport Transfer to Manila & Surrounding Areas",
     intro:
@@ -497,9 +497,9 @@ export const seoLandingPages: Record<SeoLandingSlug, SeoLandingData> = {
   "pampanga-to-baguio": {
     slug: "pampanga-to-baguio",
     breadcrumbLabel: "Pampanga to Baguio",
-    metaTitle: "Pampanga to Baguio Car Service & Private Transportation",
+    metaTitle: "Pampanga to Baguio Car Service & Affordable Van Rental",
     metaDescription:
-      "Book a private Pampanga to Baguio car service with CartaxiPH. Comfortable SUVs, MPVs, and HiAce vans with driver for family and group trips from Clark, Angeles, or San Fernando.",
+      "Book an affordable Pampanga to Baguio car service with CartaxiPH. Comfortable SUVs, MPVs, and HiAce vans with driver for family and group trips from Clark, Angeles, or San Fernando.",
     eyebrow: "Central to North Luzon Route",
     h1: "Pampanga to Baguio Car Service with Professional Driver",
     intro:
