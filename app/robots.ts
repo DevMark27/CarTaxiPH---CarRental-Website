@@ -1,15 +1,8 @@
 import type { MetadataRoute } from "next";
 
-function getBaseUrl() {
-  const siteUrl = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL;
-  if (siteUrl && !siteUrl.includes(".vercel.app")) {
-    return siteUrl.replace(/\/$/, "");
-  }
-  return "https://www.cartaxiph.com";
-}
+const CANONICAL_BASE_URL = "https://www.cartaxiph.com";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = getBaseUrl();
   return {
     rules: [
       {
@@ -18,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/api/"],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${CANONICAL_BASE_URL}/sitemap.xml`,
   };
 }

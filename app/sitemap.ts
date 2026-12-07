@@ -2,35 +2,35 @@ import type { MetadataRoute } from "next";
 import { seoLandingList } from "@/lib/seo-pages";
 import { vehicles } from "@/lib/vehicles";
 
-function getBaseUrl() {
-  const siteUrl = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL;
-  if (siteUrl && !siteUrl.includes(".vercel.app")) {
-    return siteUrl.replace(/\/$/, "");
-  }
-  return "https://www.cartaxiph.com";
-}
+const CANONICAL_BASE_URL = "https://www.cartaxiph.com";
+const LAST_CONTENT_UPDATE = new Date("2026-12-07T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = getBaseUrl();
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/reviews`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/book`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/search`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    {
+      url: `${CANONICAL_BASE_URL}/`,
+      lastModified: LAST_CONTENT_UPDATE,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${CANONICAL_BASE_URL}/reviews`,
+      lastModified: LAST_CONTENT_UPDATE,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
   ];
 
   const seoRoutes: MetadataRoute.Sitemap = seoLandingList.map((page) => ({
-    url: `${baseUrl}/${page.slug}`,
-    lastModified: now,
+    url: `${CANONICAL_BASE_URL}/${page.slug}`,
+    lastModified: LAST_CONTENT_UPDATE,
     changeFrequency: "weekly",
     priority: 0.9,
   }));
 
   const vehicleRoutes: MetadataRoute.Sitemap = vehicles.map((v) => ({
-    url: `${baseUrl}/fleet/${v.slug}`,
-    lastModified: now,
+    url: `${CANONICAL_BASE_URL}/fleet/${v.slug}`,
+    lastModified: LAST_CONTENT_UPDATE,
     changeFrequency: "weekly",
     priority: 0.85,
   }));

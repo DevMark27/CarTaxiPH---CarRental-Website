@@ -83,6 +83,7 @@ const organizationJsonLd = {
         url: `${SITE_URL}/images/vehicles/badgeLogo.png`,
       },
       image: `${SITE_URL}/images/scenes/Background.jpg`,
+      telephone: site.phone,
       email: site.email,
       description: site.description,
       address: {

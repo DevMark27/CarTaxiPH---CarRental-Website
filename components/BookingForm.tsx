@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -21,6 +22,16 @@ import {
   GearIcon,
   UsersIcon,
 } from "./Icons";
+
+const RouteMap = dynamic(
+  () => import("./RouteMap").then((mod) => mod.RouteMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[268px] w-full animate-pulse rounded-xl border border-line bg-mist/60 sm:h-[300px]" />
+    ),
+  },
+);
 
 const inputCls =
   "mt-1.5 h-11 w-full rounded-lg border border-line bg-white px-3.5 text-sm text-ink placeholder:text-muted/60 outline-none transition-colors focus:border-ink focus:ring-2 focus:ring-ink/10";
@@ -1144,9 +1155,11 @@ export function BookingForm({ defaultVehicleSlug }: { defaultVehicleSlug?: strin
           </div>
         </div>
 
-        {/* Desktop Compact Booking Summary */}
-        <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
-          <div className="overflow-hidden rounded-xl border border-line bg-white shadow-xs">
+        {/* Desktop Route Map + Compact Booking Summary */}
+        <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+          <RouteMap pickup={pickup} dropoff={dropoff} />
+
+          <div className="hidden overflow-hidden rounded-xl border border-line bg-white shadow-xs lg:block">
             <div className="relative aspect-[16/10] bg-mist">
               <Image
                 src={vehicle.images[0].src}

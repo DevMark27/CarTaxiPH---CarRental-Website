@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRightIcon, CalendarIcon, CarIcon, ShieldIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
@@ -25,7 +23,7 @@ const steps = [
     num: "02",
     icon: CalendarIcon,
     title: "Complete Your Reservation",
-    description: "Share your pick-up schedule, route, and ID in our 5-step guided wizard.",
+    description: "Share your pick-up schedule and route in our quick 3-step guided wizard.",
     tip: "Every rental includes a professional driver. Submit your booking with zero upfront payment required.",
     ctaLabel: "Start Reservation",
     ctaHref: "/book",
@@ -44,8 +42,6 @@ const steps = [
 ];
 
 export function HowItWorksSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const mobileLineRef = useRef<HTMLDivElement>(null);
   const [selectedStep, setSelectedStep] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
@@ -57,40 +53,13 @@ export function HowItWorksSection() {
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion]);
 
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      if (mobileLineRef.current) {
-        gsap.fromTo(
-          mobileLineRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 75%",
-              end: "bottom 70%",
-              scrub: 0.6,
-            },
-          },
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
-
   const currentTip = steps[selectedStep] ?? steps[0];
   const trackPercent = selectedStep === 0 ? 0 : selectedStep === 1 ? 50 : 100;
 
   return (
     <section
       id="how-it-works"
-      ref={sectionRef}
-      className="scroll-mt-16 bg-white py-20 sm:py-24"
+      className="scroll-mt-16 overflow-x-hidden bg-white py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
@@ -233,7 +202,7 @@ export function HowItWorksSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
               transition={{ duration: 0.22, ease }}
-              className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-mist/60 px-6 py-4 text-sm text-charcoal"
+              className="mt-6 flex min-h-[60px] flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-mist/60 px-6 py-4 text-sm text-charcoal"
             >
               <div className="flex items-center gap-3">
                 <span className="rounded-full bg-brand px-3 py-0.5 text-xs font-bold text-white">
@@ -264,61 +233,118 @@ export function HowItWorksSection() {
           </AnimatePresence>
         </div>
 
-        {/* Mobile Interactive Vertical Timeline */}
-        <div className="relative mt-10 pl-8 md:hidden">
-          <div className="absolute bottom-4 left-3 top-4 w-0.5 rounded-full bg-charcoal/15" />
-          <div
-            ref={mobileLineRef}
-            className="absolute bottom-4 left-3 top-4 w-0.5 origin-top rounded-full bg-brand"
-          />
-          <ol className="space-y-4">
-            {steps.map((s, i) => {
-              const active = selectedStep === i;
-              return (
-                <motion.li
-                  key={s.num}
-                  initial={prefersReducedMotion ? false : { opacity: 0, x: 14 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: i * 0.08, ease }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedStep(i)}
-                    aria-expanded={active}
-                    className={`relative w-full rounded-2xl border p-5 text-left transition-colors ${
-                      active ? "border-charcoal bg-mist/50 shadow-sm" : "border-line bg-white shadow-xs"
-                    }`}
+        {/* Mobile Interactive Vertical Timeline (Fixed-Height = Zero Layout Shift) */}
+        <div className="mt-10 md:hidden">
+          <div className="relative pl-10">
+            <div className="absolute bottom-6 left-4 top-6 w-0.5 rounded-full bg-charcoal/15" />
+            <motion.div
+              initial={false}
+              animate={{ scaleY: (selectedStep + 1) / steps.length }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease }}
+              className="absolute bottom-6 left-4 top-6 w-0.5 origin-top rounded-full bg-brand"
+            />
+            {/* Gliding Car Marker on Mobile Timeline */}
+            <motion.div
+              aria-hidden="true"
+              initial={false}
+              animate={{ top: selectedStep === 0 ? "14%" : selectedStep === 1 ? "50%" : "84%" }}
+              transition={{ type: "spring", stiffness: 180, damping: 22 }}
+              className="absolute left-4 z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-ink text-white shadow-md"
+            >
+              {!prefersReducedMotion && (
+                <motion.span
+                  animate={{ scale: [1, 1.5, 1], opacity: [0.45, 0, 0.45] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  className="pointer-events-none absolute inset-0 rounded-full border border-brand"
+                />
+              )}
+              <CarIcon width={14} height={14} />
+            </motion.div>
+
+            <ol className="space-y-4">
+              {steps.map((s, i) => {
+                const active = selectedStep === i;
+                const Icon = s.icon;
+                return (
+                  <motion.li
+                    key={s.num}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: i * 0.08, ease }}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -left-[25px] top-6 h-3 w-3 rounded-full border-2 border-white transition-colors ${
-                        active ? "bg-brand" : "bg-charcoal"
+                    <button
+                      type="button"
+                      onClick={() => setSelectedStep(i)}
+                      aria-pressed={active}
+                      className={`relative w-full rounded-2xl border p-5 text-left transition-all duration-300 ${
+                        active
+                          ? "border-brand/60 bg-mist/60 shadow-[0_14px_34px_-18px_rgba(215,25,32,0.35)]"
+                          : "border-line bg-white shadow-xs"
                       }`}
-                    />
-                    <span className={`text-xs font-bold uppercase tracking-wider ${active ? "text-ink" : "text-muted"}`}>
-                      Step {s.num}
-                    </span>
-                    <h3 className="mt-1 text-lg font-semibold text-charcoal">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-6 text-muted">{s.description}</p>
-                    <AnimatePresence initial={false}>
-                      {active && (
-                        <motion.p
-                          initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="mt-2.5 overflow-hidden border-t border-line pt-2.5 text-xs leading-5 text-ink/80"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span
+                          className={`inline-flex h-9 w-9 items-center justify-center rounded-xl text-white transition-colors duration-300 ${
+                            active ? "bg-brand" : "bg-charcoal"
+                          }`}
                         >
-                          {s.tip}
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
-                  </button>
-                </motion.li>
-              );
-            })}
-          </ol>
+                          <Icon width={17} height={17} />
+                        </span>
+                        <span className={`font-mono text-xs font-bold uppercase tracking-wider transition-colors ${active ? "text-brand" : "text-muted"}`}>
+                          Step {s.num}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 text-lg font-semibold text-charcoal">{s.title}</h3>
+                      <p className="mt-1.5 text-sm leading-6 text-muted">{s.description}</p>
+                    </button>
+                  </motion.li>
+                );
+              })}
+            </ol>
+          </div>
+
+          {/* Fixed-Height Mobile Spotlight Tip (Never Shifts Page Below) */}
+          <div className="mt-5 h-[126px] overflow-hidden rounded-2xl border border-line bg-mist/60 p-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentTip.num}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease }}
+                className="flex h-full flex-col justify-between gap-2 text-xs"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      Step {currentTip.num}
+                    </span>
+                    {currentTip.external ? (
+                      <a
+                        href={currentTip.ctaHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-ink underline-offset-4 hover:text-brand hover:underline"
+                      >
+                        {currentTip.ctaLabel}
+                        <ArrowRightIcon width={12} height={12} />
+                      </a>
+                    ) : (
+                      <Link
+                        href={currentTip.ctaHref}
+                        className="inline-flex items-center gap-1 font-semibold text-ink underline-offset-4 hover:text-brand hover:underline"
+                      >
+                        {currentTip.ctaLabel}
+                        <ArrowRightIcon width={12} height={12} />
+                      </Link>
+                    )}
+                  </div>
+                  <p className="mt-2 line-clamp-3 leading-5 text-muted">{currentTip.tip}</p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
