@@ -6,7 +6,12 @@ export const metadata: Metadata = {
   title: "Reserve Your Vehicle",
   description: "Complete your car rental reservation with CarTaxiPH — with professional driver included.",
   alternates: {
-    canonical: "/book",
+    canonical: "https://www.cartaxiph.com/book",
+  },
+  openGraph: {
+    url: "https://www.cartaxiph.com/book",
+    title: "Reserve Your Vehicle | CartaxiPH",
+    description: "Complete your car rental reservation with CarTaxiPH — with professional driver included.",
   },
   robots: {
     index: false,

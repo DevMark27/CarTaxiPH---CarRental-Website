@@ -52,7 +52,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
 
   const relatedPages = data.relatedSlugs.map((slug) => seoLandingPages[slug]);
 
-  const bookHref = `/book?pickup=${encodeURIComponent(data.defaultPickup)}&dropoff=${encodeURIComponent(data.defaultDropoff)}`;
+  const bookHref = "/book";
 
   const jsonLd = {
     "@context": "https://schema.org",
